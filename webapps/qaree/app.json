@@ -1,0 +1,21 @@
+{
+  "slug": "qaree",
+  "title_ar": "قارئ أيمن",
+  "title_en": "Ayman Reader",
+  "dest": "programs/qaree/app",
+  "page_ar": "programs/qaree/index.html",
+  "page_en": "en/programs/qaree/index.html",
+  "web_url": "https://ayman-world.vercel.app/programs/qaree/app/",
+  "caveats": {
+    "ar": [
+      "القراءة الذكية بالذكاء الاصطناعي مش موجودة في النسخة الويب؛ دي في نسخة الأندرويد بس.",
+      "الملفات المصوّرة (اللي مفيهاش نص جوه الملف) بتحتاج وقت أطول أول مرة عشان تتقرا.",
+      "بيشتغل من غير نت بعد أول فتح للصفحة."
+    ],
+    "en": [
+      "AI smart reading is not in the web version; it is in the Android app only.",
+      "Scanned PDFs (with no text layer) take longer the first time.",
+      "It works offline after the page has been opened once."
+    ]
+  }
+}

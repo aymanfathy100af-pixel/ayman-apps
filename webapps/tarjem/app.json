@@ -1,0 +1,21 @@
+{
+  "slug": "tarjem",
+  "title_ar": "مترجم أيمن",
+  "title_en": "Ayman Translator",
+  "dest": "programs/tarjem/app",
+  "page_ar": "programs/tarjem/index.html",
+  "page_en": "en/programs/tarjem/index.html",
+  "web_url": "https://ayman-world.vercel.app/programs/tarjem/app/",
+  "caveats": {
+    "ar": [
+      "الترجمة كلمة بكلمة من القاموس، مش جملة سليمة زي التطبيق الأصلي اللي بيكمّل بنموذج على الجهاز.",
+      "الترجمة من الإنجليزي للعربي بس.",
+      "مش بيقرا شاشة تطبيقات تانية؛ النص ملزوق أو صورة."
+    ],
+    "en": [
+      "Translation is word by word from the dictionary, not a fluent sentence like the original app, which continues with an on-device model.",
+      "English to Arabic only.",
+      "It does not read other apps; the text is pasted or a photo."
+    ]
+  }
+}

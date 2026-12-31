@@ -1,0 +1,21 @@
+{
+  "slug": "moarref",
+  "title_ar": "معرّف أيمن",
+  "title_en": "Ayman Recognizer",
+  "dest": "programs/mo3arref-ayman/app",
+  "page_ar": "programs/mo3arref-ayman/index.html",
+  "page_en": "en/programs/mo3arref-ayman/index.html",
+  "web_url": "https://ayman-world.vercel.app/programs/mo3arref-ayman/app/",
+  "caveats": {
+    "ar": [
+      "التعريف بالصوت (يعرف مين بيتكلم) في نسخة الأندرويد بس؛ النسخة الويب بتعرّف بالوجه.",
+      "محتاج كاميرا، ولازم تحط صورة لكل واحد مرة واحدة.",
+      "الصور والأسماء بتتحفظ على جهازك بس."
+    ],
+    "en": [
+      "Voice recognition (who is speaking) is in the Android app only; the web version recognizes faces.",
+      "It needs a camera, and one photo per person added once.",
+      "Photos and names stay on your device only."
+    ]
+  }
+}

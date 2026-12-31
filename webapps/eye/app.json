@@ -1,0 +1,21 @@
+{
+  "slug": "eye",
+  "title_ar": "عين أيمن",
+  "title_en": "Ayman Eye",
+  "dest": "programs/yisma3-alsura/app",
+  "page_ar": "programs/yisma3-alsura/index.html",
+  "page_en": "en/programs/yisma3-alsura/index.html",
+  "web_url": "https://ayman-world.vercel.app/programs/yisma3-alsura/app/",
+  "caveats": {
+    "ar": [
+      "وصف الصورة بالذكاء الاصطناعي في نسخة الأندرويد بس.",
+      "تنبيهات الانتهاء جوه التطبيق بس، مفيش إشعارات بره المتصفح.",
+      "القراءة بالتصوير فيها أخطاء معروفة: الشرطة المايلة في التواريخ بتتقرا أقواس أحيانًا، والأرقام الطويلة بتتقطع في النص الخام والملخص بيطلعها صح."
+    ],
+    "en": [
+      "AI image description is in the Android app only.",
+      "Expiry alerts live inside the app; there are no notifications outside the browser.",
+      "Photo reading has known errors: slashes in dates are sometimes read as brackets, and long numbers break in the raw text while the summary gets them right."
+    ]
+  }
+}

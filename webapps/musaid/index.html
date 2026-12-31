@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مساعد اجتماعات أيمن، النسخة الويب</title>
+<meta name="description" content="سجّل الاجتماع، والتطبيق يفرّغ الكلام نص، ويديك ملخص وقايمة مهام، ويقرا كل ده بصوت عربي. وبيوقف ويكمّل، وفيه بحث في كل الاجتماعات.">
+<meta name="author" content="أيمن فتحي إسماعيل">
+<meta name="theme-color" content="#0a3a7a">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مساعد الاجتماعات">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّى إلى المحتوى</a>
+
+<header class="app-header">
+  <div class="wrap header-row">
+    <p class="brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="2"></rect><rect x="12" y="7" width="6" height="10" rx="3" fill="currentColor"></rect><path d="M9 14a6 6 0 0 0 12 0M15 20v4m-4 0h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      <span>عالم أيمن للمكفوفين</span>
+    </p>
+    <nav aria-label="روابط الصفحة"><a href="/programs/musa3id-ijtima3at/">صفحة البرنامج</a></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>مساعد اجتماعات أيمن</h1>
+    <p class="lead">اضغط «ابدأ الاجتماع»، واتكلم عادي، والتطبيق يكتب الكلام نص أول بأول، وبعد ما تخلص يديك ملخص وقايمة مهام، ويقراها لك بصوت عربي.</p>
+    <p class="hint">الكتابة بتحصل على جهازك بمحرك التفريغ اللي في المتصفح، ومحتاجة نت. الاجتماعات بتتحفظ على جهازك بس.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="alert" class="alert" role="alert" hidden></p>
+
+    <section aria-labelledby="h-record">
+      <h2 id="h-record">الاجتماع الحالي</h2>
+      <p class="timer"><span class="label">المدة:</span> <span id="timer">٠٠:٠٠</span> <span id="rec-dot" class="rec-dot" hidden>● بيسجل</span></p>
+      <div class="actions">
+        <button id="btn-start" class="btn primary big">ابدأ الاجتماع</button>
+        <button id="btn-pause" class="btn" hidden>وقّف التسجيل</button>
+        <button id="btn-resume" class="btn" hidden>كمّل</button>
+        <button id="btn-mark" class="btn" hidden>علّم على اللحظة دي</button>
+        <button id="btn-finish" class="btn" hidden>اخلّص الاجتماع</button>
+      </div>
+      <div class="row">
+        <label for="manual">أضف سطر بالكيبورد</label>
+        <input id="manual" type="text" placeholder="اكتب اللي اتقال أو ملاحظة">
+        <button id="btn-manual" class="btn">أضف</button>
+      </div>
+      <div id="live" class="text-box" tabindex="0" role="region" aria-label="الكلام اللي اتكتب" dir="auto"></div>
+    </section>
+
+    <section id="result" aria-labelledby="h-result" hidden>
+      <h2 id="h-result">ملخص الاجتماع</h2>
+      <p class="doc-line"><span class="label">الاجتماع:</span> <strong id="m-title">—</strong></p>
+      <div class="summary" id="summary" tabindex="0" role="region" aria-label="ملخص الاجتماع"></div>
+      <div class="actions">
+        <button id="btn-read-summary" class="btn primary">اقرا الملخص</button>
+        <button id="btn-read-all" class="btn">اقرا كل الكلام</button>
+        <button id="btn-copy-summary" class="btn">انسخ الملخص</button>
+        <button id="btn-share-summary" class="btn">شارك</button>
+      </div>
+      <h3 id="h-ai">ملخص ذكي</h3>
+      <p class="hint">الزرار ده بيبعت نص الاجتماع لخدمة جوجل عشان يطلع ملخص ومهام أدق. باقي التطبيق على جهازك، ومفيش حاجة بتتبعت من غير ما تدوس.</p>
+      <div class="actions">
+        <button id="btn-ai" class="btn primary">ملخص ذكي</button>
+        <button id="btn-ai-speak" class="btn" hidden>اسمع الملخص الذكي</button>
+        <button id="btn-ai-copy" class="btn" hidden>انسخ الملخص الذكي</button>
+      </div>
+      <div id="ai-out" class="text-box" tabindex="0" role="region" aria-label="الملخص الذكي" dir="auto" hidden></div>
+      <h3>الكلام كله</h3>
+      <div id="full-text" class="text-box" tabindex="0" role="region" aria-label="كل الكلام" dir="auto"></div>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <h2 id="h-list">الاجتماعات</h2>
+      <div class="row">
+        <label for="q">ابحث في الاجتماعات</label>
+        <input id="q" type="search" placeholder="كلمة من الكلام أو اسم الاجتماع">
+      </div>
+      <div id="meetings" class="list"></div>
+      <div class="actions">
+        <button id="btn-delete-all" class="btn">امسح الاجتماعات اللي مش مثبتة</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings">الإعدادات</h2>
+      <div class="actions">
+        <button id="btn-speed" class="btn">سرعة الصوت: عادي</button>
+        <button id="btn-text" class="btn">كبّر الخط</button>
+        <button id="btn-theme" class="btn">الوضع الليلي</button>
+        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">عن التطبيق</h2>
+      <p>مساعد اجتماعات أيمن، النسخة الويب ١٫٠٫٠. بيسجل الاجتماع، بيكتب الكلام نص، بيطلّع ملخص وقايمة مهام، وبيقرا كل ده بصوت عربي. وفيه بحث في كل الاجتماعات وتثبيت اجتماع مهم.</p>
+      <p>النسخة الأصلية على أندرويد بتقولك كمان مين اللي اتكلم في كل جزء، وبتلخّص الموضوعات بالذكاء الاصطناعي، وبتسجّل الصوت نفسه. المتصفح مش بيسمح بتمييز المتحدثين، فالنسخة الويب بتكتب الكلام وبتطلع المهام بقواعد بسيطة. <a href="/programs/musa3id-ijtima3at/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap"><p><a href="/programs/musa3id-ijtima3at/">ارجع إلى صفحة مساعد الاجتماعات</a> · <a href="/programs/">كل البرامج</a></p></div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

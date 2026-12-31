@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قارئ أيمن، النسخة الويب</title>
+<meta name="description" content="اقرأ ملفات PDF وWord والنصوص بصوت واضح، وصوّر صفحة واستخرج نصها العربي، وسجّل اجتماعاتك. كل حاجة بتشتغل على جهازك من غير إنترنت.">
+<meta name="author" content="أيمن فتحي إسماعيل">
+<meta name="theme-color" content="#0a3a7a">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قارئ أيمن">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّى إلى المحتوى</a>
+
+<header class="app-header">
+  <div class="wrap header-row">
+    <p class="brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="15" cy="15" r="4.6" fill="currentColor"></circle></svg>
+      <span>عالم أيمن للمكفوفين</span>
+    </p>
+    <nav aria-label="روابط الصفحة">
+      <a href="/programs/qaree/">صفحة البرنامج</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+
+    <h1>قارئ أيمن</h1>
+    <p class="lead">افتح أي ملف عندك، PDF أو Word أو نص، واقراه بصوت واضح، ووقف وكمّل من نفس المكان. وصوّر صفحة بالكاميرا وهو يطلّع الكلام العربي اللي فيها، وسجّل اجتماعاتك.</p>
+    <p class="hint">كل حاجة بتشتغل على جهازك. مفيش ملف بيترفع لأي مكان، ومفيش مفتاح ولا حساب.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="alert" class="alert" role="alert" hidden></p>
+
+    <section aria-labelledby="h-open">
+      <h2 id="h-open">اقرأ ملف</h2>
+      <div class="actions">
+        <button id="btn-file" class="btn primary big" aria-describedby="file-help">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+          افتح ملف
+        </button>
+        <button id="btn-photo" class="btn big">صوّر صفحة</button>
+        <button id="btn-gallery" class="btn big">صورة من الجهاز</button>
+        <button id="btn-record" class="btn big">سجّل اجتماع</button>
+      </div>
+      <p id="file-help" class="hint">الملفات المدعومة: PDF، وورد (docx)، ونص (txt). ملفات <span dir="ltr">.doc</span> القديمة مش مدعومة.</p>
+
+      <input id="file-input" type="file" accept=".pdf,.docx,.txt,.md,.html,.htm,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+      <input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gallery-input" type="file" accept="image/*" hidden>
+    </section>
+
+    <section id="reader" aria-labelledby="h-reader" hidden>
+      <h2 id="h-reader">القراءة</h2>
+      <p class="doc-line"><span class="label">المستند:</span> <strong id="doc-name">…</strong></p>
+      <div class="actions">
+        <button id="btn-play" class="btn primary big">اقرأ</button>
+        <button id="btn-prev" class="btn">السابق</button>
+        <button id="btn-next" class="btn">التالي</button>
+        <button id="btn-jump" class="btn">اقفز لمادة</button>
+        <button id="btn-share" class="btn">شارك النص</button>
+      </div>
+      <div class="row">
+        <label for="rate">سرعة القراءة</label>
+        <input id="rate" type="range" min="0.6" max="2" step="0.1" value="1">
+        <output id="rate-out" for="rate">١٫٠×</output>
+      </div>
+      <p class="pos"><span class="label">الموضع:</span> <span id="pos">…</span></p>
+      <div id="text-box" class="text-box" tabindex="0" role="region" aria-label="نص المستند" dir="auto"></div>
+      <h3 id="h-ai">القراءة الذكية</h3>
+      <p class="hint">الزرار ده بيبعت نص المستند لخدمة جوجل عشان يطلع لك ملخص ونقط مهمة. باقي التطبيق كله على جهازك، ومفيش حاجة بتتبعت من غير ما تدوس.</p>
+      <div class="actions">
+        <button id="btn-ai" class="btn primary">القراءة الذكية</button>
+        <button id="btn-ai-speak" class="btn" hidden>اسمع الملخص</button>
+        <button id="btn-ai-copy" class="btn" hidden>انسخ الملخص</button>
+      </div>
+      <div id="ai-out" class="text-box" tabindex="0" role="region" aria-label="الملخص الذكي" dir="auto" hidden></div>
+    </section>
+
+    <section id="pdf-ocr" aria-labelledby="h-pdfocr" hidden>
+      <h2 id="h-pdfocr">الملف ده صفحاته صور</h2>
+      <p id="pdf-ocr-note">مفيش نص جوه الملف، فهو محتاج يتقرا بالتصوير. التطبيق هيصوّر كل صفحة ويستخرج النص منها، وممكن ياخد وقت في الملفات الطويلة.</p>
+      <div class="actions">
+        <button id="btn-pdf-ocr" class="btn primary">اقرأ الملف بالتصوير</button>
+        <button id="btn-pdf-ocr-close" class="btn">إغلاق</button>
+      </div>
+    </section>
+
+    <section id="ocr" aria-labelledby="h-ocr" hidden>
+      <h2 id="h-ocr">النص المستخرج من الصورة</h2>
+      <p class="hint">راجع الأرقام والتواريخ، ساعات بتطلع غلط في التصوير.</p>
+      <div class="actions">
+        <button id="btn-ocr-read" class="btn primary">اقرأ النص</button>
+        <button id="btn-ocr-copy" class="btn">انسخ</button>
+        <button id="btn-ocr-save" class="btn">احفظ في السجل</button>
+        <button id="btn-ocr-close" class="btn">إغلاق</button>
+      </div>
+      <div id="ocr-text" class="text-box" tabindex="0" role="region" aria-label="النص المستخرج" dir="auto"></div>
+    </section>
+
+    <section id="recorder" aria-labelledby="h-rec">
+      <h2 id="h-rec">مسجّل صوتي</h2>
+      <div class="actions">
+        <button id="btn-rec-start" class="btn primary big">ابدأ التسجيل</button>
+        <button id="btn-rec-stop" class="btn big" hidden>وقف التسجيل</button>
+      </div>
+      <p class="timer" id="rec-timer" hidden aria-hidden="true">٠:٠٠</p>
+      <div id="rec-list" class="list" aria-live="polite"></div>
+    </section>
+
+    <section id="history" aria-labelledby="h-hist">
+      <h2 id="h-hist">آخر اللي قريته</h2>
+      <div id="hist-list" class="list"></div>
+    </section>
+
+    <section id="settings" aria-labelledby="h-set">
+      <h2 id="h-set">الإعدادات</h2>
+      <div class="actions">
+        <button id="btn-text" class="btn">كبّر الخط</button>
+        <button id="btn-theme" class="btn">الوضع الليلي</button>
+        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+      </div>
+      <p class="hint" id="install-hint" hidden></p>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">حول التطبيق</h2>
+      <p>قارئ أيمن، النسخة الويب. بيقرا الملفات بصوت، ويستخرج النص العربي من الصور، وبيسجّل الاجتماعات. الإصدار ١٫٠٫٠ ويب.</p>
+      <p>النسخة الأصلية على أندرويد فيها كمان قراءة ذكية للنصوص الطويلة، وشاشة ملفات كاملة. <a href="/programs/qaree/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap">
+    <p><a href="/programs/qaree/">ارجع إلى صفحة قارئ أيمن</a> · <a href="/programs/">كل البرامج</a></p>
+  </div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

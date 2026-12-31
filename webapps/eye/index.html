@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عين أيمن، النسخة الويب</title>
+<meta name="description" content="صوّر أي ورقة أو لافتة أو علبة، والتطبيق يقرا لك اللي فيها. فاتورة أو مستند، ورقة رسمية، ودفتر مصاريف.">
+<meta name="author" content="أيمن فتحي إسماعيل">
+<meta name="theme-color" content="#0a3a7a">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عين أيمن">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّى إلى المحتوى</a>
+
+<header class="app-header">
+  <div class="wrap header-row">
+    <p class="brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="15" cy="15" r="4.6" fill="currentColor"></circle></svg>
+      <span>عالم أيمن للمكفوفين</span>
+    </p>
+    <nav aria-label="روابط الصفحة"><a href="/programs/yisma3-alsura/">صفحة البرنامج</a></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>عين أيمن</h1>
+    <p class="lead">صوّر أي ورقة أو لافتة أو علبة، والتطبيق يقرا لك أي كلام مكتوب عليها. وفيه وضع للفواتير والمستندات، ووضع للأوراق الرسمية، ودفتر مصاريف.</p>
+    <p class="hint">كل حاجة بتشتغل على جهازك: مفيش صورة بتترفع لأي مكان، ومفيش حساب ولا مفتاح.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="alert" class="alert" role="alert" hidden></p>
+
+    <section aria-labelledby="h-scan">
+      <h2 id="h-scan">صوّر واقرا</h2>
+      <div class="actions">
+        <button id="btn-scan" class="btn primary big">صوّر أي حاجة</button>
+        <button id="btn-doc" class="btn big">فاتورة أو مستند</button>
+        <button id="btn-official" class="btn big">ورقة رسمية</button>
+      </div>
+      <input id="cam-input" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gal-input" type="file" accept="image/*" hidden>
+      <div class="actions">
+        <button id="btn-gallery" class="btn">صورة من الجهاز</button>
+        <button id="btn-repeat" class="btn">اسمع تاني</button>
+        <button id="btn-stop" class="btn">إيقاف الكلام</button>
+      </div>
+    </section>
+
+    <section id="result" aria-labelledby="h-result" hidden>
+      <h2 id="h-result">النتيجة</h2>
+      <p class="doc-line"><span class="label">الوضع:</span> <strong id="result-mode">—</strong></p>
+      <div class="summary" id="summary" tabindex="0" role="region" aria-label="ملخص الصورة"></div>
+      <div class="actions">
+        <button id="btn-read-all" class="btn primary">اقرا كل حاجة</button>
+        <button id="btn-read-text" class="btn">اقرا النص زي ما هو</button>
+        <button id="btn-amount" class="btn">المبلغ كام؟</button>
+        <button id="btn-date" class="btn">التاريخ امتى؟</button>
+        <button id="btn-copy" class="btn">انسخ النص</button>
+        <button id="btn-share" class="btn">شارك النص</button>
+        <button id="btn-save" class="btn">احفظ في الأرشيف</button>
+        <button id="btn-rescan" class="btn">صوّر تاني</button>
+      </div>
+      <div id="text-out" class="text-box" tabindex="0" role="region" aria-label="نص الصورة" dir="auto"></div>
+    </section>
+
+    <section aria-labelledby="h-money">
+      <h2 id="h-money">دفتر المصاريف</h2>
+      <div class="actions">
+        <button id="btn-voice" class="btn primary big">سجّل مصروف بالصوت</button>
+        <button id="btn-today" class="btn">صرفت كام النهاردة</button>
+        <button id="btn-week" class="btn">صرفت كام الأسبوع ده</button>
+        <button id="btn-month" class="btn">صرفت كام الشهر ده</button>
+        <button id="btn-budget" class="btn">فاضل معايا كام</button>
+      </div>
+      <div id="voice-box" hidden>
+        <p class="hint">قول مثلاً: «صرفت مية وخمسين جنيه لمحمد»، أو «معايا ألف جنيه».</p>
+        <div class="actions">
+          <button id="btn-talk" class="btn primary">اتكلم</button>
+          <button id="btn-voice-cancel" class="btn">إلغاء</button>
+        </div>
+        <p class="hint" id="voice-hint"></p>
+      </div>
+      <div class="row" id="manual-box">
+        <label for="exp-amount">المبلغ بالجنيه</label>
+        <input id="exp-amount" type="number" inputmode="decimal" min="0" step="0.5" placeholder="245.50">
+        <label for="exp-party">الجهة أو الاسم</label>
+        <input id="exp-party" type="text" placeholder="محمد">
+        <button id="btn-exp-save" class="btn">سجّل بالكيبورد</button>
+      </div>
+      <div id="exp-list" class="list"></div>
+    </section>
+
+    <section aria-labelledby="h-expiring">
+      <h2 id="h-expiring">هتنتهي قريب</h2>
+      <div id="expiring-list" class="list"></div>
+    </section>
+
+    <section aria-labelledby="h-archive">
+      <h2 id="h-archive">الأرشيف</h2>
+      <div class="row">
+        <label for="archive-q">ابحث في الصور المحفوظة</label>
+        <input id="archive-q" type="search" placeholder="كلمة من النص أو تاريخ زي ١٥/٠٩/٢٠٢٦">
+      </div>
+      <div id="archive-list" class="list"></div>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings">الإعدادات</h2>
+      <div class="actions">
+        <button id="btn-speed" class="btn">سرعة الكلام</button>
+        <button id="btn-text" class="btn">كبّر الخط</button>
+        <button id="btn-theme" class="btn">الوضع الليلي</button>
+        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+        <button id="btn-clear" class="btn">مسح كل البيانات</button>
+      </div>
+      <p class="hint" id="install-hint" hidden></p>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">عن التطبيق</h2>
+      <p>عين أيمن، النسخة الويب ١٫٠٫٠. بيقرا لك الورق والصور بالصوت: نص الصورة، والفاتورة، والورقة الرسمية، ودفتر مصاريف.</p>
+      <p>النسخة الأصلية على أندرويد فيها وصف الصورة بالذكاء الاصطناعي وتنبيهات انتهاء الأوراق. <a href="/programs/yisma3-alsura/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap"><p><a href="/programs/yisma3-alsura/">ارجع إلى صفحة عين أيمن</a> · <a href="/programs/">كل البرامج</a></p></div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

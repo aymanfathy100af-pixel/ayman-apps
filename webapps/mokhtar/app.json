@@ -1,0 +1,21 @@
+{
+  "slug": "mokhtar",
+  "title_ar": "استخراج الروابط والمفاتيح",
+  "title_en": "Ayman Links and Keys",
+  "dest": "programs/screenlist/app",
+  "page_ar": "programs/screenlist/index.html",
+  "page_en": "en/programs/screenlist/index.html",
+  "web_url": "https://ayman-world.vercel.app/programs/screenlist/app/",
+  "caveats": {
+    "ar": [
+      "مش بيقرا شاشات تطبيقات تانية على الموبايل؛ المتصفح مش بيديه الإذن ده.",
+      "المفتاح على الأيفون محتاج تركيب يدوي مرة واحدة من قايمة المفضّلة، والخطوات مكتوبة جوه التطبيق.",
+      "القايمة بتقف عند أول ٤٠٠ عنصر في الصفحات الكبيرة، وبتقول كده."
+    ],
+    "en": [
+      "It does not read other apps on the phone; the browser does not allow that.",
+      "On iPhone the key needs a one-time manual install from the bookmarks list, with the steps inside the app.",
+      "The list stops at the first 400 items on very large pages, and says so."
+    ]
+  }
+}

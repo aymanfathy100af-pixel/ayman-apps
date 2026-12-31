@@ -1,0 +1,25 @@
+{
+  "name": "مترجم أيمن",
+  "short_name": "مترجم أيمن",
+  "description": "الصق نص إنجليزي أو صوّر ورقة، والمترجم يترجمها للعربي ويقراها لك بالصوت. القاموس على جهازك، بيشتغل من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/programs/tarjem/app/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0a3a7a",
+  "categories": ["accessibility", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "ترجم نص", "url": "./?action=text", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "صوّر ورقة", "url": "./?action=photo", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

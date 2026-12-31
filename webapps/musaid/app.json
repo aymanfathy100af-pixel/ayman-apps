@@ -1,0 +1,23 @@
+{
+  "slug": "musaid",
+  "title_ar": "مساعد اجتماعات أيمن",
+  "title_en": "Ayman Meeting Assistant",
+  "dest": "programs/musa3id-ijtima3at/app",
+  "page_ar": "programs/musa3id-ijtima3at/index.html",
+  "page_en": "en/programs/musa3id-ijtima3at/index.html",
+  "web_url": "https://ayman-world.vercel.app/programs/musa3id-ijtima3at/app/",
+  "caveats": {
+    "ar": [
+      "مفيش تمييز للمتحدثين (مين قال إيه) في النسخة الويب.",
+      "الملخص وقايمة المهام بقواعد كلمات، مش تلخيص ذكاء اصطناعي زي الأندرويد.",
+      "مش بيحفظ ملف صوتي للاجتماع، التفريغ النصي بس.",
+      "كتابة الكلام محتاجة نت، والاجتماعات بتتحفظ على الجهاز بس."
+    ],
+    "en": [
+      "No speaker labels (who said what) in the web version.",
+      "The summary and task list use word rules, not AI summarising like the Android app.",
+      "It does not keep an audio file, only the written transcript.",
+      "Speech writing needs internet, and meetings are stored on your device only."
+    ]
+  }
+}

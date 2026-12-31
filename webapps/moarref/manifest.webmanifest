@@ -1,0 +1,21 @@
+{
+  "name": "معرّف أيمن",
+  "short_name": "معرّف أيمن",
+  "description": "افتح الكاميرا، والتطبيق يقولك اسم اللي قدامك بصوت عالي. تحط صورة لكل واحد تعرفه مرة واحدة، وكل حاجة على جهازك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/programs/mo3arref-ayman/app/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0a3a7a",
+  "categories": ["accessibility", "utilities"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

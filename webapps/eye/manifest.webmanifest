@@ -1,0 +1,25 @@
+{
+  "name": "عين أيمن",
+  "short_name": "عين أيمن",
+  "description": "صوّر أي ورقة أو لافتة أو علبة، والتطبيق يقرا لك اللي فيها. فاتورة أو مستند، ورقة رسمية، ودفتر مصاريف.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/programs/yisma3-alsura/app/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0a3a7a",
+  "categories": ["accessibility", "utilities", "productivity"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "صوّر أي حاجة", "url": "./?action=scan", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "دفتر المصاريف", "url": "./?action=money", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

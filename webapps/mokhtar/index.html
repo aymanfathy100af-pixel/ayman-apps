@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مفتاح أيمن، النسخة الويب</title>
+<meta name="description" content="افتح صفحة محفوظة أو شغّل المفتاح على أي صفحة، وهي تطلع لك كل الروابط والأزرار والعناوين في قايمة واحدة تمشي عليها واحد واحد.">
+<meta name="author" content="أيمن فتحي إسماعيل">
+<meta name="theme-color" content="#0a3a7a">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مفتاح أيمن">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّى إلى المحتوى</a>
+
+<header class="app-header">
+  <div class="wrap header-row">
+    <p class="brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="9" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M11.5 13.5 21 22m-3.5-3.5 2-2m-5 0 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      <span>عالم أيمن للمكفوفين</span>
+    </p>
+    <nav aria-label="روابط الصفحة"><a href="/programs/screenlist/">صفحة البرنامج</a></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>مفتاح أيمن</h1>
+    <p class="lead">مفتاح أيمن بيجمع لك كل الروابط والأزرار والعناوين في قايمة واحدة، ويعلن العدد، وتمشي عليها واحد واحد وتنسخ أو تفتح اللي انت عايزه.</p>
+    <p class="hint">كل حاجة على جهازك: مفيش صفحة بتتبعت لأي مكان، ومفيش حساب ولا مفتاح.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="alert" class="alert" role="alert" hidden></p>
+
+    <section aria-labelledby="h-open">
+      <h2 id="h-open">افتح صفحة محفوظة</h2>
+      <p class="hint">في سفاري على الأيفون: اضغط زر المشاركة، وبعدين «حفظ في الملفات»، وبعدين افتح الملف من هنا. على الكمبيوتر: احفظ الصفحة وافتحها من هنا.</p>
+      <div class="actions">
+        <button id="btn-file" class="btn primary big">اختار ملف صفحة محفوظة</button>
+        <button id="btn-demo" class="btn">جرّب على الصفحة دي</button>
+      </div>
+      <input id="html-input" type="file" accept=".html,.htm,text/html" hidden>
+    </section>
+
+    <section id="result" aria-labelledby="h-result" hidden>
+      <h2 id="h-result">اللي في الصفحة</h2>
+      <p class="doc-line"><span class="label">الصفحة:</span> <strong id="page-title">—</strong></p>
+      <p id="counts" class="counts"></p>
+      <div class="actions">
+        <button id="btn-read-counts" class="btn primary">اقرا العدد</button>
+        <button id="btn-copy-all" class="btn">انسخ القايمة كلها</button>
+        <button id="btn-close" class="btn">اقفل القايمة</button>
+      </div>
+      <div class="row">
+        <label for="filter">فلتر</label>
+        <select id="filter">
+          <option value="all" selected>كل حاجة</option>
+          <option value="link">الروابط</option>
+          <option value="button">الأزرار</option>
+          <option value="heading">العناوين</option>
+          <option value="field">خانات الكتابة</option>
+        </select>
+        <label for="q">ابحث في القايمة</label>
+        <input id="q" type="search" placeholder="كلمة من النص أو الرابط">
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section aria-labelledby="h-live">
+      <h2 id="h-live">المفتاح على أي صفحة</h2>
+      <p>المتصفح مش بيسمح لتطبيق يقرا صفحة تانية، بس بيسمح للمفتاح إنه يشتغل جوه الصفحة اللي انت عليها. اعمل «مفضّلة» مرة واحدة، وفي أي صفحة بعد كده اختارها من المفضّلة وهي تطلع لك القايمة فوق الصفحة.</p>
+      <div class="actions">
+        <button id="btn-copy-key" class="btn primary">انسخ كود المفتاح</button>
+        <button id="btn-key-help" class="btn">خطوات التركيب على الأيفون</button>
+      </div>
+      <div id="key-help" hidden>
+        <ol class="steps">
+          <li>اضغط «انسخ كود المفتاح».</li>
+          <li>افتح سفاري، واضغط علامة المفضّلة (الكتاب الصغير)، وبعدين «إضافة مفضّلة».</li>
+          <li>خلّي الاسم «مفتاح أيمن».</li>
+          <li>افتح قايمة المفضّلة، واضغط «تعديل» على المفضّلة الجديدة، وبعدين امسح العنوان والصق الكود اللي نسخته.</li>
+          <li>في أي صفحة، افتح المفضّلة واضغط «مفتاح أيمن».</li>
+        </ol>
+        <p class="hint">على الكمبيوتر أسهل: اسحب زرار المفتاح لشريط المفضّلة مرة واحدة.</p>
+        <p><a id="key-link" class="btn" href="#">مفتاح أيمن</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings">الإعدادات</h2>
+      <div class="actions">
+        <button id="btn-text" class="btn">كبّر الخط</button>
+        <button id="btn-theme" class="btn">الوضع الليلي</button>
+        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+      </div>
+      <p class="hint" id="install-hint" hidden></p>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">عن التطبيق</h2>
+      <p>مفتاح أيمن، النسخة الويب ١٫٠٫٠، وهو نسخة برنامج «استخراج الروابط والمفاتيح». بيقرا الصفحة ويطلع لك الروابط والأزرار والعناوين وخانات الكتابة في قايمة واحدة، مع العدد، وتقدر تنسخ أو تفتح أو تشارك أي عنصر.</p>
+      <p>النسخة الأصلية على أندرويد بتقرا شجرة الوصول في أي شاشة على الموبايل، وفيه زر عائم بالعدد. المتصفح مش بيسمح بده، فالنسخة الويب بتشتغل على صفحة محفوظة أو على الصفحة اللي انت عليها بالمفتاح. <a href="/programs/screenlist/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap"><p><a href="/programs/screenlist/">ارجع إلى صفحة البرنامج</a> · <a href="/programs/">كل البرامج</a></p></div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

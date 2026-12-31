@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معرّف أيمن، النسخة الويب</title>
+<meta name="description" content="افتح الكاميرا، والتطبيق يقولك اسم اللي قدامك بصوت عالي. تحط صورة لكل واحد تعرفه مرة واحدة، وكل حاجة على جهازك.">
+<meta name="author" content="أيمن فتحي إسماعيل">
+<meta name="theme-color" content="#0a3a7a">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="معرّف أيمن">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّى إلى المحتوى</a>
+
+<header class="app-header">
+  <div class="wrap header-row">
+    <p class="brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="11" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M5.5 22c1.6-3.2 3.4-4.6 5.5-4.6s3.9 1.4 5.5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><path d="M20 11.5a4 4 0 0 1 0 7M23 9a7.5 7.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      <span>عالم أيمن للمكفوفين</span>
+    </p>
+    <nav aria-label="روابط الصفحة"><a href="/programs/mo3arref-ayman/">صفحة البرنامج</a></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>معرّف أيمن</h1>
+    <p class="lead">افتح الكاميرا، والتطبيق يقولك اسم اللي قدامك بصوت عالي. تحط صورة لكل واحد تعرفه مرة واحدة، وهو يتعرف عليه بعد كده.</p>
+    <p class="hint">كل حاجة على جهازك: الصور والأسماء مش بتطلع من الجهاز، ومفيش حساب ولا إنترنت بعد أول فتح.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="alert" class="alert" role="alert" hidden></p>
+
+    <section aria-labelledby="h-cam">
+      <h2 id="h-cam">الكاميرا</h2>
+      <div class="actions">
+        <button id="btn-start" class="btn primary big">افتح الكاميرا</button>
+        <button id="btn-stop" class="btn" hidden>اقفل الكاميرا</button>
+        <button id="btn-again" class="btn" hidden>قول الاسم تاني</button>
+      </div>
+      <div class="cam-wrap">
+        <video id="video" playsinline muted hidden></video>
+      </div>
+      <p id="cam-note" class="cam-note" role="status" aria-live="polite"></p>
+      <p class="hint">الأسماء بتتقال لوحدها أول ما حد يبان قدام الكاميرا. ولو حبيت تسمع تاني اضغط «قول الاسم تاني».</p>
+    </section>
+
+    <section aria-labelledby="h-people">
+      <h2 id="h-people">الناس اللي تعرفهم</h2>
+      <div class="row">
+        <label for="name">الاسم</label>
+        <input id="name" type="text" placeholder="اسم الشخص">
+        <button id="btn-photo" class="btn">اختار صورة</button>
+      </div>
+      <input id="photo-input" type="file" accept="image/*" hidden>
+      <p class="hint">صورة واحدة واضحة للوش كفاية. لو الشخص مش بيتعرف عليه، ضيف صورة تانية له بنفس الاسم.</p>
+      <div id="people" class="list"></div>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings">الإعدادات</h2>
+      <div class="actions">
+        <button id="btn-speed" class="btn">سرعة الصوت: عادي</button>
+        <button id="btn-text" class="btn">كبّر الخط</button>
+        <button id="btn-theme" class="btn">الوضع الليلي</button>
+        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">عن التطبيق</h2>
+      <p>معرّف أيمن، النسخة الويب ١٫٠٫٠. بيعرّفك بالناس اللي حواليك بالوجه: تحط صورة لكل واحد، وبعدها تفتح الكاميرا وهو يقولك الاسم بصوت عالي.</p>
+      <p>النسخة الأصلية على أندرويد بتعرّف بالصوت كمان (يعرف مين بيتكلم)، وبتشتغل في الخلفية من غير ما تفتحها. النسخة الويب بالكاميرا بس وإنت فاتحها. <a href="/programs/mo3arref-ayman/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="hint">التعرّف بيتم على جهازك بموديل بيتحمّل أول مرة بس (حوالي ٧ ميجا)، وبعد كده بيشتغل من غير نت.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap"><p><a href="/programs/mo3arref-ayman/">ارجع إلى صفحة معرّف أيمن</a> · <a href="/programs/">كل البرامج</a></p></div>
+</footer>
+
+<script src="assets/face-api.min.js"></script>
+<script type="module" src="assets/app.js"></script>
+<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

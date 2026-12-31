@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مترجم أيمن، النسخة الويب</title>
+<meta name="description" content="الصق نص إنجليزي أو صوّر ورقة، والمترجم يترجمها للعربي ويقراها لك بالصوت. القاموس على جهازك، بيشتغل من غير نت.">
+<meta name="author" content="أيمن فتحي إسماعيل">
+<meta name="theme-color" content="#0a3a7a">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مترجم أيمن">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطّى إلى المحتوى</a>
+
+<header class="app-header">
+  <div class="wrap header-row">
+    <p class="brand">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M9 10h7M12.5 8v2c0 4-2 6.5-5 7.5M11 14c1.5 2 3.5 3.2 6 3.8M16.5 21.5l3.5-8 3.5 8M18 19h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span>عالم أيمن للمكفوفين</span>
+    </p>
+    <nav aria-label="روابط الصفحة"><a href="/programs/tarjem/">صفحة البرنامج</a></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>مترجم أيمن</h1>
+    <p class="lead">الصق نص إنجليزي أو صوّر ورقة، والمترجم يترجمه للعربي ويقراه لك بصوت واضح. القاموس كله على جهازك، فبيشتغل من غير نت.</p>
+    <p class="hint">مفيش نص بيتبعت لأي مكان، ومفيش حساب ولا مفتاح.</p>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="alert" class="alert" role="alert" hidden></p>
+
+    <section aria-labelledby="h-input">
+      <h2 id="h-input">النص اللي عايز تترجمه</h2>
+      <label for="src">اكتب أو الصق النص هنا</label>
+      <textarea id="src" rows="6" dir="auto" placeholder="Type or paste the text here"></textarea>
+      <div class="actions">
+        <button id="btn-translate" class="btn primary big">ترجم</button>
+        <button id="btn-paste" class="btn">الصق من الحافظة</button>
+        <button id="btn-photo" class="btn">صوّر أو اختار صورة</button>
+        <button id="btn-clear" class="btn">امسح</button>
+      </div>
+      <input id="cam-input" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gal-input" type="file" accept="image/*" hidden>
+    </section>
+
+    <section id="result" aria-labelledby="h-result" hidden>
+      <h2 id="h-result">الترجمة</h2>
+      <div id="out" class="text-box out-box" tabindex="0" role="region" aria-label="الترجمة" dir="auto"></div>
+      <div class="actions">
+        <button id="btn-speak" class="btn primary big">اسمع الترجمة</button>
+        <button id="btn-stop" class="btn">وقّف الكلام</button>
+        <button id="btn-speed" class="btn">سرعة الصوت: عادي</button>
+        <button id="btn-copy" class="btn">انسخ الترجمة</button>
+        <button id="btn-share" class="btn">شارك الترجمة</button>
+      </div>
+      <h3 id="h-ai">ترجمة سليمة</h3>
+      <p class="hint">الزرار ده بيبعت النص لخدمة جوجل عشان يترجمه جملة سليمة. باقي التطبيق كله على جهازك.</p>
+      <div class="actions">
+        <button id="btn-ai" class="btn primary">ترجمة سليمة</button>
+        <button id="btn-ai-speak" class="btn" hidden>اسمع الترجمة السليمة</button>
+        <button id="btn-ai-copy" class="btn" hidden>انسخ الترجمة السليمة</button>
+      </div>
+      <div id="ai-out" class="text-box out-box" tabindex="0" role="region" aria-label="الترجمة السليمة" dir="rtl" hidden></div>
+      <h3 id="h-src">النص الأصلي</h3>
+      <div id="src-out" class="text-box" tabindex="0" role="region" aria-label="النص الأصلي" dir="auto"></div>
+      <div class="actions">
+        <button id="btn-speak-src" class="btn">اسمع النص الأصلي</button>
+        <button id="btn-copy-src" class="btn">انسخ النص الأصلي</button>
+        <button id="btn-again" class="btn">ترجم تاني</button>
+      </div>
+      <div id="missing-box" hidden>
+        <h3>كلمات مش في القاموس</h3>
+        <p class="hint">دي كلمات مالقيتش لها معنى في القاموس، فسايبها زي ما هي. جرّب تكتبها لوحدها أو بصيغة تانية.</p>
+        <div id="missing" class="chips"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-history">
+      <h2 id="h-history">آخر الترجمات</h2>
+      <div id="history" class="list"></div>
+      <div class="actions">
+        <button id="btn-clear-history" class="btn">امسح آخر الترجمات</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-settings">
+      <h2 id="h-settings">الإعدادات</h2>
+      <div class="actions">
+        <button id="btn-text" class="btn">كبّر الخط</button>
+        <button id="btn-theme" class="btn">الوضع الليلي</button>
+        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+      </div>
+      <p class="hint" id="install-hint" hidden></p>
+    </section>
+
+    <section aria-labelledby="h-about">
+      <h2 id="h-about">عن التطبيق</h2>
+      <p>مترجم أيمن، النسخة الويب ١٫٠٫٠. بيترجم من الإنجليزي للعربي بكلمة من القاموس اللي على جهازك، ويقرا الترجمة بصوت واضح، ويقدر يقرا النص من صورة أو سكرين شوت.</p>
+      <p>الترجمة من الإنجليزي للعربي، زي التطبيق الأصلي.</p>
+      <p>النسخة الأصلية على أندرويد بتقرا النص اللي على شاشة أي تطبيق تاني من غير ما تخرج منه. ده مش ممكن من المتصفح، فالنسخة الويب بتاخد النص ملزوق أو صورة. <a href="/programs/tarjem/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="hint">القاموس مبني على بيانات Wiktionary وOpen Multilingual WordNet برخصة CC BY-SA 4.0، ومعاه إضافات من FreeDict English-Arabic برخصة GPL-2+.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap"><p><a href="/programs/tarjem/">ارجع إلى صفحة مترجم أيمن</a> · <a href="/programs/">كل البرامج</a></p></div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
