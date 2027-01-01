@@ -324,6 +324,13 @@ select {
 
 label[for="src"] { display: block; font-weight: 600; margin: 0.8rem 0 0.3rem; }
 
+/* قوايم اللغات: نفس شكل باقي الخانات، ومقروءة لقارئ الشاشة بالـfieldset والـlegend. */
+.langs { border: 2px solid var(--line); border-radius: 12px; padding: 0.4rem 0.9rem 0.9rem; margin: 1rem 0 0; }
+.langs legend { font-weight: 700; padding: 0 0.4rem; }
+.langs label { display: block; font-weight: 600; margin: 0.7rem 0 0.3rem; }
+.langs select { width: 100%; max-width: 34rem; }
+.langs .hint { margin: 0.2rem 0 0; }
+
 .out-box {
   font-size: 1.25rem;
   line-height: 1.9;

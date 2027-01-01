@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مترجم أيمن، النسخة الويب</title>
-<meta name="description" content="الصق نص إنجليزي أو صوّر ورقة، والمترجم يترجمها للعربي ويقراها لك بالصوت. القاموس على جهازك، بيشتغل من غير نت.">
+<meta name="description" content="الصق نص بأي لغة أو صوّر ورقة، واختار اللغة اللي عايز تترجم لها، والمترجم يترجمها ويقراها لك بالصوت. القاموس الإنجليزي–العربي على جهازك بيشتغل من غير نت، وباقي اللغات من السيرفر.">
 <meta name="author" content="أيمن فتحي إسماعيل">
 <meta name="theme-color" content="#0a3a7a">
 <meta name="color-scheme" content="light dark">
@@ -33,15 +33,25 @@
 <main id="main" tabindex="-1">
   <div class="wrap">
     <h1>مترجم أيمن</h1>
-    <p class="lead">الصق نص إنجليزي أو صوّر ورقة، والمترجم يترجمه للعربي ويقراه لك بصوت واضح. القاموس كله على جهازك، فبيشتغل من غير نت.</p>
-    <p class="hint">مفيش نص بيتبعت لأي مكان، ومفيش حساب ولا مفتاح.</p>
+    <p class="lead">الصق نص بأي لغة، أو صوّر ورقة، واختار اللغة اللي عايز تترجم لها، والمترجم يترجمه ويقراه لك بصوت واضح.</p>
+    <p class="hint">بيترجم ٥٩ لغة مع كشف تلقائي. الجملة بتيجي من السيرفر ومحتاجة إنترنت، والنص بيتبعت للسيرفر وقت الترجمة بس ومش بيتخزن. القاموس الإنجليزي–العربي على جهازك بيشتغل من غير نت.</p>
 
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <p id="alert" class="alert" role="alert" hidden></p>
 
+    <fieldset class="langs">
+      <legend>اللغة</legend>
+      <label for="sel-from">لغة النص اللي بتترجمه</label>
+      <select id="sel-from" aria-describedby="from-hint"></select>
+      <p class="hint" id="from-hint">سيبها «كشف تلقائي» والمترجم يعرف لغة النص لوحده.</p>
+      <label for="sel-to">اللغة اللي عايز تترجم لها</label>
+      <select id="sel-to" aria-describedby="to-hint"></select>
+      <p class="hint" id="to-hint">العربية هي الافتراضية.</p>
+      <p class="hint" id="voice-hint"></p>
+    </fieldset>
+
     <section aria-labelledby="h-input">
       <h2 id="h-input">النص اللي عايز تترجمه</h2>
-      <p class="hint"><strong>نسخة الويب — إنجليزي إلى عربي.</strong> الترجمة بتحصل على جهازك من غير إنترنت. الـ٥٩ لغة والكشف التلقائي في تطبيق الأندرويد.</p>
       <label for="src">اكتب أو الصق النص هنا</label>
       <textarea id="src" rows="6" dir="auto" placeholder="Type or paste the text here"></textarea>
       <div class="actions">
@@ -57,6 +67,7 @@
     <section id="result" aria-labelledby="h-result" hidden>
       <h2 id="h-result">الترجمة</h2>
       <div id="out" class="text-box out-box" tabindex="0" role="region" aria-label="الترجمة" dir="auto"></div>
+      <p class="hint" id="engine-note"></p>
       <div class="actions">
         <button id="btn-speak" class="btn primary big">اسمع الترجمة</button>
         <button id="btn-stop" class="btn">وقّف الكلام</button>
@@ -65,7 +76,7 @@
         <button id="btn-share" class="btn">شارك الترجمة</button>
       </div>
       <h3 id="h-ai">ترجمة سليمة</h3>
-      <p class="hint">الزرار ده بيبعت النص لخدمة جوجل عشان يترجمه جملة سليمة. باقي التطبيق كله على جهازك.</p>
+      <p class="hint">الزرار ده بيبعت النص لخدمة جوجل عشان يترجمه جملة سليمة باللغة اللي اخترتها. محتاج إنترنت. القاموس والصور والصوت شغالين على جهازك.</p>
       <div class="actions">
         <button id="btn-ai" class="btn primary">ترجمة سليمة</button>
         <button id="btn-ai-speak" class="btn" hidden>اسمع الترجمة السليمة</button>
@@ -104,8 +115,8 @@
 
     <section aria-labelledby="h-about">
       <h2 id="h-about">عن التطبيق</h2>
-      <p>مترجم أيمن، النسخة الويب ١٫٠٫٠. بيترجم من الإنجليزي للعربي بكلمة من القاموس اللي على جهازك، ويقرا الترجمة بصوت واضح، ويقدر يقرا النص من صورة أو سكرين شوت.</p>
-      <p>الترجمة من الإنجليزي للعربي، زي التطبيق الأصلي.</p>
+      <p>مترجم أيمن، النسخة الويب ١٫١٫٠. بيترجم من الإنجليزي للعربي بكلمة من القاموس اللي على جهازك، وبيترجم الـ٥٩ لغة جملة سليمة من السيرفر، ويقرا الترجمة بصوت واضح، ويقدر يقرا النص من صورة أو سكرين شوت.</p>
+      <p>القاموس الإنجليزي–العربي زي التطبيق الأصلي وبيشتغل من غير نت. الترجمة لباقي الـ٥٩ لغة محتاجة إنترنت.</p>
       <p>النسخة الأصلية على أندرويد بتقرا النص اللي على شاشة أي تطبيق تاني من غير ما تخرج منه. ده مش ممكن من المتصفح، فالنسخة الويب بتاخد النص ملزوق أو صورة. <a href="/programs/tarjem/">صفحة البرنامج والتحميل</a>.</p>
       <p class="hint">القاموس مبني على بيانات Wiktionary وOpen Multilingual WordNet برخصة CC BY-SA 4.0، ومعاه إضافات من FreeDict English-Arabic برخصة GPL-2+.</p>
       <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
