@@ -1,15 +1,65 @@
 /* دالة فيرسل واحدة لخدمات الذكاء الاصطناعي في تطبيقات عالم أيمن.
    المفتاح بيتقرأ من متغير البيئة GEMINI_API_KEY، وعمره ما بيوصل للمتصفح.
    الاستخدام: POST /api/ai  { task: 'translate' | 'read' | 'summarize', text, to?, from?, dir? }
+   وقراية الصور: POST /api/ai  { task: 'see', mode: 'read' | 'doc' | 'official', image: '<base64 jpeg>', stream? }
    to: كود اللغة اللي بيتترجم لها (٥٩ لغة)، from: كود لغة النص أو 'auto'. dir قديم ومتوافق معاه.
    الرد: { ok: true, text } أو { ok: false, error } */
 
 const MODEL = 'gemini-3.5-flash-lite';
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+const STREAM_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent`;
 
 const MAX_CHARS = 8000;
 const MAX_PER_HOUR = Number(process.env.AI_MAX_PER_HOUR || 300);   // لكل IP في الساعة
 const MAX_PER_DAY = Number(process.env.AI_DAILY_MAX || 800);        // سقف يومي للموقع كله (تقديري)
+
+/* قراية الصور: سقف حجم الصورة، وسقف استخدام منفصل لأن نداء الصورة أغلى من نداء النص.
+   الصورة بتتصغّر على التليفون قبل ما تتبعت، فالمقاس اللي بيوصل عادة أقل من 300 كيلوبايت. */
+const MAX_IMAGE_BASE64 = Number(process.env.AI_MAX_IMAGE_BASE64 || 2000000); // ٢ ميجا حرف = حوالي ١٫٥ ميجا صورة
+const VISION_PER_HOUR = Number(process.env.AI_VISION_PER_HOUR || 40);        // لكل IP في الساعة
+const VISION_DAILY_MAX = Number(process.env.AI_VISION_DAILY_MAX || 200);     // سقف يومي للموقع كله
+
+/* البرومبتات دي هي نفسها اللي كانت جوه التطبيق. مكانها بقى على السيرفر عشان
+   التطبيق مابقاش فيه أي حاجة سرية، وعشان محدش يقدر يبعت برومبت من عنده. */
+const VISION_PROMPTS = {
+  read:
+    "شوف الصورة واكتب الرد بالشكل ده بالظبط، من غير أي كلام قبله أو بعده:\n" +
+    "الوصف: (وصف في ٣ لـ٥ جمل: إيه الحاجة اللي في الصورة، شكلها ولونها، واللي حواليها من خلفية وإضاءة وأشخاص. " +
+    "لو دي علبة منتج قول نوعه واسمه التجاري لو مكتوب)\n" +
+    "النص: (كل النص المكتوب اللي باين في الصورة بالحرف، سطراً بسطر زي ما هو، بدون ترجمة وبدون تعليق. " +
+    "لو مفيش نص خالص اكتب كلمة: مفيش)\n" +
+    "ممنوع تماماً تخترع أي كلمة أو رقم أو اسم غير ظاهر في الصورة.",
+  doc:
+    "شوف الصورة دي كفاتورة أو مستند (فاتورة، إيصال، عقد، عرض سعر) وارجع بالشكل ده بالظبط:\n" +
+    "الوصف: (سطر واحد: نوع المستند واسم الجهة لو مكتوب)\n" +
+    "الإجمالي: (اكتب الرقم اللي جنبه إجمالي/المجموع/المستحق/Total زي ما هو مطبوع بالظبط، " +
+    "وبعده الكلمة اللي جنبه، وبعده الرقم اللي فوقه لو فيه رقم تاني زي قبل الضريبة أو الضريبة، " +
+    "بالشكل ده: الإجمالي ٢٤٥ جنيه، واللي قبله ٢١٠ قبل الضريبة. " +
+    "ولو فيه أكتر من إجمالي اكتبهم كلهم ورا بعض، ولو مش ظاهر اكتب: مش واضح)\n" +
+    "التاريخ: (التاريخ زي ما هو مطبوع، ولو مش ظاهر اكتب: مش واضح)\n" +
+    "رقم المستند: (رقم الفاتورة أو الإيصال أو المرجع لو مطبوع، ولو مش ظاهر اكتب: مش واضح)\n" +
+    "تاريخ الانتهاء: (لو المستند فيه تاريخ انتهاء زي بطاقة أو رخصة أو تأمين أو إقامة، اكتبه زي ما هو مطبوع. ولو مفيش اكتب: مفيش)\n" +
+    "الطرف التاني: (اسم الشركة أو الجهة أو الشخص اللي بيطالب بالمبلغ، ولو مش ظاهر: مش واضح)\n" +
+    "أهم البنود: (أهم ٣ لـ٥ بنود أو خدمات بالأسعار زي ما هي مطبوعة، كل بند في سطر)\n" +
+    "تحذيرات: (أي حاجة غريبة: رسم مش متوقع، ضريبة غريبة، تاريخ قديم، بند غرامة، مجموع مش مطابق، " +
+    "صورة مقطوعة. لو مفيش اكتب: مفيش تحذيرات. وممنوع تخترع تحذير مش مبني على حاجة في الصورة)\n" +
+    "النص: (كل النص المطبوع بالحرف سطراً بسطر)\n" +
+    "ممنوع تماماً تخترع أي رقم أو تاريخ أو اسم غير ظاهر. اللي مش واضح اكتبه: مش واضح",
+  official:
+    "شوف الصورة دي كورقة رسمية أو مستند حكومي (بطاقة رقم قومي، شهادة ميلاد، عقد، وثيقة، " +
+    "ورقة من مصلحة حكومية أو جهة رسمية) وارجع بالشكل ده بالظبط:\n" +
+    "الوصف: (سطر واحد: نوع الورقة زي ما هو مكتوب عليها)\n" +
+    "الجهة: (اسم الجهة أو المصلحة اللي أصدرت الورقة، ولو مش ظاهر اكتب: مش واضح)\n" +
+    "التاريخ: (التاريخ المطبوع زي ما هو، ولو مش ظاهر اكتب: مش واضح)\n" +
+    "تاريخ الانتهاء: (لو الورقة لها تاريخ انتهاء زي بطاقة أو رخصة أو جواز أو تأشيرة أو إقامة أو تأمين، " +
+    "اكتبه زي ما هو مطبوع. ولو مفيش اكتب: مفيش)\n" +
+    "الأرقام: (كل رقم رسمي مطبوع زي الرقم القومي أو رقم الوثيقة أو رقم القيد أو رقم الكارنيه، " +
+    "كل واحد في سطر لوحده بالشكل ده: الرقم القومي: ٢٩٩٠١٢٣٤٥٦٧٨٩. لو مفيش أرقام اكتب: مفيش)\n" +
+    "البيانات: (باقي البيانات المهمة سطراً بسطر: الاسم، العنوان، الحالة الاجتماعية، أي حقل مطبوع وقيمته. " +
+    "ولو مش واضح اكتب: مش واضح)\n" +
+    "النص: (كل النص المطبوع بالحرف سطراً بسطر)\n" +
+    "ممنوع تماماً تخترع أي رقم أو اسم أو تاريخ غير ظاهر. اللي مش واضح اكتبه: مش واضح",
+};
 const ALLOWED_ORIGINS = [
   'https://ayman-world.vercel.app',
   'https://www.ayman-world.vercel.app',
@@ -126,6 +176,30 @@ function dailyBudget() {
   return true;
 }
 
+/* عدادات قراية الصور: منفصلة عن عدادات النص، لأن كل صورة بتحسب على جوجل أغلى. */
+const visionHits = new Map();
+let visionDayKey = '';
+let visionDayCount = 0;
+
+function visionDailyBudget() {
+  const d = dayOfCairo();
+  if (d !== visionDayKey) { visionDayKey = d; visionDayCount = 0; }
+  if (visionDayCount >= VISION_DAILY_MAX) return false;
+  visionDayCount += 1;
+  return true;
+}
+
+function visionRateLimited(ip) {
+  const now = Date.now();
+  const hour = 60 * 60 * 1000;
+  const list = (visionHits.get(ip) || []).filter((t) => now - t < hour);
+  if (list.length >= VISION_PER_HOUR) { visionHits.set(ip, list); return true; }
+  list.push(now);
+  visionHits.set(ip, list);
+  if (visionHits.size > 5000) visionHits.clear();
+  return false;
+}
+
 function rateLimited(ip) {
   const now = Date.now();
   const hour = 60 * 60 * 1000;
@@ -149,6 +223,88 @@ function originOf(req) {
   return String(o).replace(/\/$/, '');
 }
 
+/* قراية صورة: التطبيق بيبعت الصورة، والسيرفر هو اللي بيكلّم جوجل بمفتاحه.
+   الرد: { ok: true, text } أو SSE وقت ما stream: true. */
+async function handleSee(req, res, body) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return send(res, 503, { ok: false, error: 'nokey' });
+
+  const mode = String(body.mode || 'read');
+  if (!VISION_PROMPTS[mode]) return send(res, 400, { ok: false, error: 'mode' });
+
+  let image = typeof body.image === 'string' ? body.image.trim() : '';
+  if (image.startsWith('data:')) {
+    const comma = image.indexOf(',');
+    image = comma >= 0 ? image.slice(comma + 1) : '';
+  }
+  if (!image) return send(res, 400, { ok: false, error: 'image' });
+  if (image.length > MAX_IMAGE_BASE64) {
+    return send(res, 413, { ok: false, error: 'image-long', max: MAX_IMAGE_BASE64 });
+  }
+  if (!/^[A-Za-z0-9+/=\r\n]+$/.test(image)) return send(res, 400, { ok: false, error: 'image' });
+
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  if (visionRateLimited(ip)) return send(res, 429, { ok: false, error: 'rate' });
+  if (!visionDailyBudget()) return send(res, 503, { ok: false, error: 'daily' });
+
+  const payload = {
+    contents: [{
+      role: 'user',
+      parts: [
+        { text: VISION_PROMPTS[mode] },
+        { inline_data: { mime_type: 'image/jpeg', data: image } },
+      ],
+    }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
+  };
+
+  const stream = body.stream === true;
+  const url = `${stream ? STREAM_ENDPOINT : ENDPOINT}?key=${encodeURIComponent(key)}` +
+    (stream ? '&alt=sse' : '');
+
+  let r;
+  try {
+    r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch (e) {
+    return send(res, 502, { ok: false, error: 'network' });
+  }
+
+  if (!r.ok) {
+    if (r.status === 429) return send(res, 429, { ok: false, error: 'daily', status: 429 });
+    return send(res, 502, { ok: false, error: 'upstream', status: r.status });
+  }
+
+  if (!stream) {
+    const data = await r.json().catch(() => null);
+    const out = (data && data.candidates && data.candidates[0] && data.candidates[0].content
+      && data.candidates[0].content.parts || []).map((p) => p.text || '').join('').trim();
+    if (!out) return send(res, 502, { ok: false, error: 'empty-reply' });
+    return send(res, 200, { ok: true, text: out });
+  }
+
+  /* الستريم: بنمرر أجزاء جوجل زي ما هي، والتطبيق بيقرا كل جزء ويكمّل عليه. */
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Accel-Buffering', 'no');
+  if (typeof res.flushHeaders === 'function') res.flushHeaders();
+  try {
+    const reader = r.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      res.write(Buffer.from(value));
+    }
+  } catch (e) {
+    /* العميل قفل الاتصال أو جوجل قطع: اللي اتكتب خلاص اتكتب. */
+  }
+  res.end();
+}
+
 module.exports = async function handler(req, res) {
   const origin = originOf(req);
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
@@ -161,8 +317,13 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'method' });
 
-  // الطلبات من المتصفح لازم تكون من موقع عالم أيمن. الطلبات من غير Origin (سيرفرات) بتترفض كمان.
-  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
+  /* الطلبات من المتصفح لازم تكون من موقع عالم أيمن.
+     تطبيق الأندرويد مش متصفح، ومابيبعتش Origin (جافا بتشيل الهيدر ده من الطلبات)،
+     فبنتعرف عليه بهيدر X-Ayman-Client: eye. ده مش سر ومش بديل عن الحدود:
+     الحماية الحقيقية هي سقف الاستخدام لكل IP والسقف اليومي وحجم الصورة.
+     طلبات النص من غير Origin لسه بتترفض زي الأول. */
+  const nativeApp = !origin && String(req.headers['x-ayman-client'] || '') === 'eye';
+  if (!nativeApp && (!origin || !ALLOWED_ORIGINS.includes(origin))) {
     return send(res, 403, { ok: false, error: 'origin' });
   }
 
@@ -173,6 +334,8 @@ module.exports = async function handler(req, res) {
   if (!body || typeof body !== 'object') return send(res, 400, { ok: false, error: 'json' });
 
   const task = String(body.task || '');
+  if (nativeApp && task !== 'see') return send(res, 403, { ok: false, error: 'origin' });
+  if (task === 'see') return handleSee(req, res, body);
   if (task !== 'translate' && !PROMPTS[task]) return send(res, 400, { ok: false, error: 'task' });
 
   const text = String(body.text || '').trim();
@@ -239,3 +402,8 @@ module.exports.translateInstruction = translateInstruction;
 module.exports.MAX_CHARS = MAX_CHARS;
 module.exports.MAX_PER_HOUR = MAX_PER_HOUR;
 module.exports.MAX_PER_DAY = MAX_PER_DAY;
+module.exports.VISION_PROMPTS = VISION_PROMPTS;
+module.exports.MAX_IMAGE_BASE64 = MAX_IMAGE_BASE64;
+module.exports.VISION_PER_HOUR = VISION_PER_HOUR;
+module.exports.VISION_DAILY_MAX = VISION_DAILY_MAX;
+module.exports.handleSee = handleSee;
