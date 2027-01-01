@@ -588,7 +588,37 @@ $('btn-text').addEventListener('click', () => {
   say(large ? 'رجّعت الخط لحجمه.' : 'كبّرت الخط.');
 });
 
+/* ---------- التثبيت على الشاشة الرئيسية ---------- */
+
+function setupInstall() {
+  const btn = $('btn-install');
+  const hint = $('install-hint');
+  if (!btn) return;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIos) {
+    if (hint) hint.textContent = 'على الآيفون والآيباد: دوس زر المشاركة في سفاري، وبعدين «إضافة إلى الشاشة الرئيسية».';
+    return;
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.__installEvent = e;
+    btn.hidden = false;
+  });
+  btn.addEventListener('click', async () => {
+    const ev = window.__installEvent;
+    if (!ev) return;
+    ev.prompt();
+    try { await ev.userChoice; } catch { /* تجاهل */ }
+    btn.hidden = true;
+    if (hint) hint.textContent = 'اتثبّت التطبيق على الشاشة الرئيسية.';
+  });
+}
+
 /* ---------- التشغيل ---------- */
+
+setupInstall();
 
 $('timer').textContent = mmss(0);
 paintLive();

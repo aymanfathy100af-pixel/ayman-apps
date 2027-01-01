@@ -1,8 +1,9 @@
-/* مترجم أيمن، عامل الخدمة. بيخزّن التطبيق والقاموس للعمل بدون نت. */
+/* مفتاح أيمن، عامل الخدمة. بيخزّن التطبيق والقاموس للعمل بدون نت. */
 
-const VERSION = 'mokhtar-web-v1';
+const VERSION = 'mokhtar-web-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
+const APP_PREFIX = 'mokhtar-web-';
 
 const SHELL = [
   './',
@@ -10,6 +11,8 @@ const SHELL = [
   'manifest.webmanifest',
   'assets/app.css',
   'assets/app.js',
+  'assets/engine.js',
+  'assets/vendor/jsQR.js',
   'assets/fonts.css',
   'assets/fonts/ibmplexsansarabic-400-arabic.woff2',
   'assets/fonts/ibmplexsansarabic-600-arabic.woff2',
@@ -32,8 +35,12 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    // نمسح كاشات النسخ القديمة بتاعة التطبيق ده بس.
+    // التطبيقات التانية على نفس الدومين ليها كاشاتها، وما ينفعش نمسحها.
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k)));
+    await Promise.all(keys
+      .filter((k) => k.startsWith(APP_PREFIX) && !k.startsWith(VERSION))
+      .map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

@@ -350,3 +350,8 @@ label[for="src"] { display: block; font-weight: 600; margin: 0.8rem 0 0.3rem; }
 }
 
 h3 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; }
+
+/* قسم التثبيت على الشاشة الرئيسية */
+.install-steps { margin: 0.4rem 0 0; padding-inline-start: 1.4rem; }
+.install-steps li { margin: 0.35rem 0; }
+#install-hint:empty { display: none; }

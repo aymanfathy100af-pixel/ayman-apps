@@ -364,7 +364,6 @@ async function doTranslate(text) {
   const dir = 'en-ar';
   say('بترجم…');
   const res = translateEnAr(clean);
-  if (res && res.out && /[\u0600-\u06FF]/.test(res.out)) awUsed();
   showResult(clean, res, dir);
   saveHistory(clean, res.out, dir);
   const n = (res.out || '').split(/\s+/).filter(Boolean).length;
@@ -614,31 +613,3 @@ loadDict().catch(() => {
 });
 
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-
-
-/* --- حدث GoatCounter: "استُخدم" مرة واحدة بس لكل جهاز --- */
-let awUsedSent = false;
-function awUsed() {
-  try {
-    if (awUsedSent) return;
-    const KEY = 'aw-used:tarjem';
-    if (localStorage.getItem(KEY) === '1') { awUsedSent = true; return; }
-    const send = () => {
-      try {
-        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-          window.goatcounter.count({ path: 'programs/tarjem/used', event: true });
-          try { localStorage.setItem(KEY, '1'); } catch (e) {}
-          awUsedSent = true;
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    };
-    if (send()) return;
-    let tries = 0;
-    const timer = setInterval(() => {
-      tries += 1;
-      if (send() || tries >= 20) clearInterval(timer);
-    }, 500);
-  } catch (e) {}
-}

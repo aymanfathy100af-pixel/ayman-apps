@@ -41,6 +41,7 @@
 
     <section aria-labelledby="h-input">
       <h2 id="h-input">النص اللي عايز تترجمه</h2>
+      <p class="hint"><strong>نسخة الويب — إنجليزي إلى عربي.</strong> الترجمة بتحصل على جهازك من غير إنترنت. الـ٥٩ لغة والكشف التلقائي في تطبيق الأندرويد.</p>
       <label for="src">اكتب أو الصق النص هنا</label>
       <textarea id="src" rows="6" dir="auto" placeholder="Type or paste the text here"></textarea>
       <div class="actions">
@@ -98,9 +99,7 @@
       <div class="actions">
         <button id="btn-text" class="btn">كبّر الخط</button>
         <button id="btn-theme" class="btn">الوضع الليلي</button>
-        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
       </div>
-      <p class="hint" id="install-hint" hidden></p>
     </section>
 
     <section aria-labelledby="h-about">
@@ -111,6 +110,19 @@
       <p class="hint">القاموس مبني على بيانات Wiktionary وOpen Multilingual WordNet برخصة CC BY-SA 4.0، ومعاه إضافات من FreeDict English-Arabic برخصة GPL-2+.</p>
       <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
     </section>
+    <section aria-labelledby="h-install">
+      <h2 id="h-install">ثبّتها على الشاشة الرئيسية</h2>
+      <p>تقدر تثبّت النسخة دي على جهازك، تفتحها من غير المتصفح، وتشتغل من غير نت. الأيقونة بتظهر مع التطبيقات زي أي تطبيق تاني.</p>
+      <p><button type="button" class="btn primary" id="btn-install" hidden aria-describedby="install-hint install-steps">ثبّت التطبيق دلوقتي</button></p>
+      <p class="hint" id="install-hint" role="status" aria-live="polite"></p>
+      <h3 id="h-install-steps">خطوات التثبيت</h3>
+      <ul class="install-steps" id="install-steps" aria-labelledby="h-install-steps">
+        <li><strong>على الأيفون والأيباد:</strong> افتح الصفحة في سفاري، دوس زرار المشاركة (مربع فيه سهم لفوق)، وبعدها «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة».</li>
+        <li><strong>على أندرويد:</strong> من قائمة المتصفح (التلات نقط) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+        <li><strong>على ويندوز:</strong> في كروم أو إيدج دوس أيقونة التثبيت اللي في شريط العنوان، أو من القائمة اختار «تثبيت».</li>
+      </ul>
+    </section>
+
   </div>
 </main>
 
@@ -119,6 +131,5 @@
 </footer>
 
 <script type="module" src="assets/app.js"></script>
-<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

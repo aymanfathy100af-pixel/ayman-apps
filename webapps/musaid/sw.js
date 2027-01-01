@@ -1,6 +1,7 @@
-/* مترجم أيمن، عامل الخدمة. بيخزّن التطبيق والقاموس للعمل بدون نت. */
+/* مساعد اجتماعات أيمن، عامل الخدمة. بيخزّن التطبيق للعمل بدون نت. */
 
-const VERSION = 'musaid-web-v1';
+const VERSION = 'musaid-web-v2';
+const APP_PREFIX = 'musaid-web-';  // كاشات التطبيق ده بس، مش كل الدومين
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -33,7 +34,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.startsWith(APP_PREFIX) && !k.startsWith(VERSION)).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

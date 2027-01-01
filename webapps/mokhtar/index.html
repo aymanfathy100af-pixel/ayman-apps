@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مفتاح أيمن، النسخة الويب</title>
-<meta name="description" content="افتح صفحة محفوظة أو شغّل المفتاح على أي صفحة، وهي تطلع لك كل الروابط والأزرار والعناوين في قايمة واحدة تمشي عليها واحد واحد.">
+<meta name="description" content="افتح صفحة محفوظة أو شغّل المفتاح على أي صفحة، وهي تطلع لك كل الروابط والأرقام والأكواد والملفات في قايمة واحدة تتقرا بالصوت، مع زرار افتح وتحميل وسجل ببحث.">
 <meta name="author" content="أيمن فتحي إسماعيل">
 <meta name="theme-color" content="#0a3a7a">
 <meta name="color-scheme" content="light dark">
@@ -33,18 +33,19 @@
 <main id="main" tabindex="-1">
   <div class="wrap">
     <h1>مفتاح أيمن</h1>
-    <p class="lead">مفتاح أيمن بيجمع لك كل الروابط والأزرار والعناوين في قايمة واحدة، ويعلن العدد، وتمشي عليها واحد واحد وتنسخ أو تفتح اللي انت عايزه.</p>
+    <p class="lead">مفتاح أيمن بيجمع لك كل الروابط والأرقام والأكواد والملفات اللي في الصفحة في قايمة واحدة، ويعلن العدد، وتمشي عليها واحد واحد وتفتح أو تحمّل أو تنسخ اللي انت عايزه.</p>
+    <p class="hint note">نسخة الويب — بعض الميزات محتاجة تليفون أندرويد.</p>
     <p class="hint">كل حاجة على جهازك: مفيش صفحة بتتبعت لأي مكان، ومفيش حساب ولا مفتاح.</p>
 
-    <p id="status" class="status" role="status" aria-live="polite"></p>
-    <p id="alert" class="alert" role="alert" hidden></p>
+    <p id="status" class="status"></p>
+    <p id="alert" class="alert" hidden></p>
 
     <section aria-labelledby="h-open">
       <h2 id="h-open">افتح صفحة محفوظة</h2>
       <p class="hint">في سفاري على الأيفون: اضغط زر المشاركة، وبعدين «حفظ في الملفات»، وبعدين افتح الملف من هنا. على الكمبيوتر: احفظ الصفحة وافتحها من هنا.</p>
       <div class="actions">
-        <button id="btn-file" class="btn primary big">اختار ملف صفحة محفوظة</button>
-        <button id="btn-demo" class="btn">جرّب على الصفحة دي</button>
+        <button id="btn-file" class="btn primary big" type="button">اختار ملف صفحة محفوظة</button>
+        <button id="btn-demo" class="btn" type="button">جرّب على الصفحة دي</button>
       </div>
       <input id="html-input" type="file" accept=".html,.htm,text/html" hidden>
     </section>
@@ -53,32 +54,81 @@
       <h2 id="h-result">اللي في الصفحة</h2>
       <p class="doc-line"><span class="label">الصفحة:</span> <strong id="page-title">—</strong></p>
       <p id="counts" class="counts"></p>
-      <div class="actions">
-        <button id="btn-read-counts" class="btn primary">اقرا العدد</button>
-        <button id="btn-copy-all" class="btn">انسخ القايمة كلها</button>
-        <button id="btn-close" class="btn">اقفل القايمة</button>
+
+      <div class="actions tabs" role="group" aria-label="القسم">
+        <button id="tab-links" class="btn" type="button" aria-pressed="true">الروابط والأزرار</button>
+        <button id="tab-numbers" class="btn" type="button" aria-pressed="false">الأرقام</button>
       </div>
+
+      <div class="row chips" id="chips-links">
+        <label><input type="checkbox" id="f-link" checked> روابط</label>
+        <label><input type="checkbox" id="f-file" checked> ملفات</label>
+        <label><input type="checkbox" id="f-button" checked> أزرار</label>
+        <label><input type="checkbox" id="f-heading" checked> عناوين</label>
+        <label><input type="checkbox" id="f-field" checked> خانات كتابة</label>
+      </div>
+      <div class="row chips" id="chips-numbers" hidden>
+        <label><input type="checkbox" id="f-phone" checked> تليفونات</label>
+        <label><input type="checkbox" id="f-amount" checked> مبالغ</label>
+        <label><input type="checkbox" id="f-code" checked> أكواد</label>
+        <label><input type="checkbox" id="f-date" checked> تواريخ</label>
+      </div>
+
       <div class="row">
-        <label for="filter">فلتر</label>
-        <select id="filter">
-          <option value="all" selected>كل حاجة</option>
-          <option value="link">الروابط</option>
-          <option value="button">الأزرار</option>
-          <option value="heading">العناوين</option>
-          <option value="field">خانات الكتابة</option>
-        </select>
         <label for="q">ابحث في القايمة</label>
         <input id="q" type="search" placeholder="كلمة من النص أو الرابط">
       </div>
+
+      <p id="count-line" class="counts"></p>
       <div id="list" class="list"></div>
+
+      <div class="actions">
+        <button id="btn-read-counts" class="btn primary" type="button">اقرا العدد</button>
+        <button id="btn-copy-all" class="btn" type="button">انسخ القايمة كلها</button>
+        <button id="btn-close" class="btn" type="button">اقفل القايمة</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-qr">
+      <h2 id="h-qr">اقرا كود مربع</h2>
+      <p class="hint">من كاميرا التليفون أو من صورة عندك. القراءة كلها على جهازك: الصورة مش بتترفع لأي مكان.</p>
+      <div class="actions">
+        <button id="btn-qr-cam" class="btn primary" type="button">اقرا كود من الكاميرا</button>
+        <button id="btn-qr-img" class="btn" type="button">اقرا كود من صورة</button>
+      </div>
+      <input id="qr-input" type="file" accept="image/*" hidden>
+      <div id="qr-box" class="qr-box" hidden>
+        <video id="qr-video" playsinline muted aria-label="صورة الكاميرا"></video>
+        <p id="qr-state" class="status"></p>
+      </div>
+      <p id="qr-result" class="counts" hidden></p>
+      <div class="actions" id="qr-actions" hidden>
+        <a id="qr-open" class="btn" href="#" hidden>افتح اللي في الكود</a>
+        <button id="qr-copy" class="btn" type="button">انسخ اللي في الكود</button>
+        <button id="qr-again" class="btn" type="button">اقرا كود تاني</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-log">
+      <h2 id="h-log">السجل</h2>
+      <p class="hint">كل نسخ وفتح وتحميل ومشاركة وكود بتقراه بيتسجل هنا على جهازك، وتقدر تبحث فيه وتعيد أي حاجة.</p>
+      <div class="row">
+        <label for="log-q">بحث في السجل</label>
+        <input id="log-q" type="search" placeholder="كلمة أو رابط أو رقم">
+      </div>
+      <p id="log-count" class="counts"></p>
+      <div id="log-list" class="list"></div>
+      <div class="actions">
+        <button id="btn-log-clear" class="btn" type="button">امسح السجل</button>
+      </div>
     </section>
 
     <section aria-labelledby="h-live">
       <h2 id="h-live">المفتاح على أي صفحة</h2>
       <p>المتصفح مش بيسمح لتطبيق يقرا صفحة تانية، بس بيسمح للمفتاح إنه يشتغل جوه الصفحة اللي انت عليها. اعمل «مفضّلة» مرة واحدة، وفي أي صفحة بعد كده اختارها من المفضّلة وهي تطلع لك القايمة فوق الصفحة.</p>
       <div class="actions">
-        <button id="btn-copy-key" class="btn primary">انسخ كود المفتاح</button>
-        <button id="btn-key-help" class="btn">خطوات التركيب على الأيفون</button>
+        <button id="btn-copy-key" class="btn primary" type="button">انسخ كود المفتاح</button>
+        <button id="btn-key-help" class="btn" type="button">خطوات التركيب على الأيفون</button>
       </div>
       <div id="key-help" hidden>
         <ol class="steps">
@@ -96,19 +146,33 @@
     <section aria-labelledby="h-settings">
       <h2 id="h-settings">الإعدادات</h2>
       <div class="actions">
-        <button id="btn-text" class="btn">كبّر الخط</button>
-        <button id="btn-theme" class="btn">الوضع الليلي</button>
-        <button id="btn-install" class="btn" hidden>ثبّت التطبيق</button>
+        <button id="btn-text" class="btn" type="button">كبّر الخط</button>
+        <button id="btn-theme" class="btn" type="button">الوضع الليلي</button>
       </div>
-      <p class="hint" id="install-hint" hidden></p>
     </section>
 
     <section aria-labelledby="h-about">
       <h2 id="h-about">عن التطبيق</h2>
-      <p>مفتاح أيمن، النسخة الويب ١٫٠٫٠، وهو نسخة برنامج «استخراج الروابط والمفاتيح». بيقرا الصفحة ويطلع لك الروابط والأزرار والعناوين وخانات الكتابة في قايمة واحدة، مع العدد، وتقدر تنسخ أو تفتح أو تشارك أي عنصر.</p>
-      <p>النسخة الأصلية على أندرويد بتقرا شجرة الوصول في أي شاشة على الموبايل، وفيه زر عائم بالعدد. المتصفح مش بيسمح بده، فالنسخة الويب بتشتغل على صفحة محفوظة أو على الصفحة اللي انت عليها بالمفتاح. <a href="/programs/screenlist/">صفحة البرنامج والتحميل</a>.</p>
-      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين © ٢٠٢٦</p>
+      <p>مفتاح أيمن، النسخة الويب ٣٫٢، وهو نفس برنامج «مفتاح أيمن» اللي على أندرويد. بيقرا الصفحة ويطلع لك الروابط والأرقام والأكواد والملفات في قايمة واحدة، مع العدد، وتقدر تفتح أو تحمّل أو تنسخ أو تشارك أي عنصر، وكل عملية بتتسجل في السجل.</p>
+      <p>اللي في النسخة الويب زيادة على القراءة: قسم «الأرقام» لوحده وفيه التليفونات والمبالغ والتواريخ والأكواد وأرقام المراجع، والأكواد بتتقال رقم رقم، والملفات بحجمها وزرار تحميل، والسجل ببحث، وقراءة كود المربع من الكاميرا أو من صورة.</p>
+      <p>اللي محتاج تليفون أندرويد: قراءة شاشات تطبيقات تانية والزر العائم بعدد العناصر. المتصفح مش بيديه الإذن ده، عشان كده النسخة الويب بتشتغل على صفحة محفوظة أو على الصفحة اللي انت عليها بالمفتاح.</p>
+      <p>الخصوصية: كل حاجة على جهازك، مفيش صفحة أو صورة بتتبعت لأي مكان، ومفيش حساب ولا تتبع ولا إعلانات، والسجل بيتخزن على جهازك ولو مسحته بيروح.</p>
+      <p>التطبيق مجاني لكل كفيف، مفيش اشتراك ولا مقابل مادي. <a href="/programs/screenlist/">صفحة البرنامج والتحميل</a>.</p>
+      <p class="rights">أيمن فتحي إسماعيل، جميع الحقوق محفوظة، من إنتاج عالم أيمن للمكفوفين ٢٠٢٦</p>
     </section>
+    <section aria-labelledby="h-install">
+      <h2 id="h-install">ثبّتها على الشاشة الرئيسية</h2>
+      <p>تقدر تثبّت النسخة دي على جهازك، تفتحها من غير المتصفح، وتشتغل من غير نت. الأيقونة بتظهر مع التطبيقات زي أي تطبيق تاني.</p>
+      <p><button type="button" class="btn primary" id="btn-install" hidden aria-describedby="install-hint install-steps">ثبّت التطبيق دلوقتي</button></p>
+      <p class="hint" id="install-hint" role="status" aria-live="polite"></p>
+      <h3 id="h-install-steps">خطوات التثبيت</h3>
+      <ul class="install-steps" id="install-steps" aria-labelledby="h-install-steps">
+        <li><strong>على الأيفون والأيباد:</strong> افتح الصفحة في سفاري، دوس زرار المشاركة (مربع فيه سهم لفوق)، وبعدها «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة».</li>
+        <li><strong>على أندرويد:</strong> من قائمة المتصفح (التلات نقط) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+        <li><strong>على ويندوز:</strong> في كروم أو إيدج دوس أيقونة التثبيت اللي في شريط العنوان، أو من القائمة اختار «تثبيت».</li>
+      </ul>
+    </section>
+
   </div>
 </main>
 
@@ -117,6 +181,5 @@
 </footer>
 
 <script type="module" src="assets/app.js"></script>
-<script data-goatcounter="https://ayman-world.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
